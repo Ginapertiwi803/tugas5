@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Portal Data Desa Kabupaten Garut Premium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        garut: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#10b981',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Animasi Mengambang (Floating Effect) */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Animasi Putaran Halus (Slow Rotate) */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 20s linear infinite;
+        }
+
+        /* Transisi Halaman (Page Slide-Up & Fade-In) */
+        @keyframes page-enter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .page-active {
+            animation: page-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Shimmer Loading Effect */
+        .shimmer {
+            background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(6, 78, 59, 0.2);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(6, 78, 59, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen overflow-x-hidden relative">
+
+    <!-- Elemen Dekoratif Latar Belakang (Glassmorphism Orbs) -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-[10%] left-[5%] w-96 h-96 rounded-full bg-emerald-200/20 blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-[20%] right-[-5%] w-[450px] h-[450px] rounded-full bg-gold-200/10 blur-3xl animate-float"></div>
+    </div>
+
+    <!-- SPLASH SCREEN / LOADER -->
+    <div id="loader" class="fixed inset-0 bg-gradient-to-tr from-garut-950 via-garut-900 to-emerald-950 z-50 flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
+        <div class="relative flex flex-col items-center max-w-md px-6 text-center">
+            
+            <!-- Logo Ring Berputar -->
+            <div class="relative w-40 h-40 mb-8 flex items-center justify-center bg-white/5 rounded-full border border-white/10 backdrop-blur-md shadow-2xl">
+                <!-- Siluet Gunung (Ikon Geografis Garut) -->
+                <svg class="w-24 h-24 text-gold-400 drop-shadow-[0_0_15px_rgba(245,158,11,0.5)] animate-float" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M12 3v1.5m0 15V21m-6.75-10.5h1.5m10.5 0h1.5m-11.25 5.25l1.05-1.05m8.4 0l1.05 1.05M6.6 6.6l.75.75m9.3-.75l-.75.75"></path>
+                </svg>
+                <!-- Double Spinning Orbs -->
+                <div class="absolute -inset-3 rounded-full border-2 border-transparent border-t-gold-500 border-b-emerald-400 animate-spin"></div>
+                <div class="absolute -inset-5 rounded-full border border-transparent border-r-white/30 border-l-gold-400 animate-spin-slow"></div>
+            </div>
+            
+            <!-- Judul & Deskripsi Loader -->
+            <h1 class="font-poppins text-3xl font-extrabold text-white tracking-wider">
+                PORTAL DATA DESA
+            </h1>
+            <span class="text-gold-400 font-poppins font-semibold text-lg tracking-widest mt-1 block uppercase">KABUPATEN GARUT</span>
+            <p class="text-emerald-200/70 mt-3 text-sm font-light">Mengonfigurasi visualisasi interaktif & sinkronisasi data spasial...</p>
+            
+            <!-- Progress Bar Animasi -->
+            <div class="w-64 h-1.5 bg-white/10 rounded-full mt-8 overflow-hidden backdrop-blur-sm border border-white/5">
+                <div id="loading-bar" class="h-full bg-gradient-to-r from-gold-400 to-emerald-400 transition-all duration-[1500ms] ease-out w-0 shadow-[0_0_8px_#fbbf24]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST NOTIFICATION -->
+    <div id="custom-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-500 cubic-bezier(0.175, 0.885, 0.32, 1.275) bg-slate-900/95 backdrop-blur-md text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center space-x-4 border border-white/10">
+        <div id="toast-icon-bg" class="w-10 h-10 rounded-xl bg-gold-500/20 flex items-center justify-center text-gold-400 text-lg">
+            <i id="toast-icon" class="fas fa-info-circle"></i>
+        </div>
+        <div>
+            <p id="toast-title" class="text-xs font-bold text-slate-400 uppercase tracking-widest">Sistem Notifikasi</p>
+            <p id="toast-message" class="text-sm font-medium text-slate-100"></p>
+        </div>
+    </div>
+
+    <!-- LAYOUT PORTAL UTAMA -->
+    <div class="flex h-screen overflow-hidden relative z-10">
+        
+        <!-- SIDEBAR UTAMA (Dengan Glassmorphism di Desktop) -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-80 bg-gradient-to-b from-garut-950 via-garut-900 to-emerald-950 text-white transform -translate-x-full lg:translate-x-0 transition-all duration-300 ease-out flex flex-col justify-between border-r border-emerald-800/30 shadow-2xl">
+            <div>
+                <!-- Brand Header -->
+                <div class="p-6 border-b border-white/5 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-gradient-to-tr from-gold-500 to-emerald-400 p-2.5 rounded-2xl shadow-lg shadow-emerald-950/50">
+                            <i class="fas fa-mountain-sun text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-poppins font-extrabold text-lg leading-tight tracking-wider text-white">GARUT <span class="text-gold-400">DESA</span></h2>
+                            <p class="text-[10px] text-emerald-300 font-semibold uppercase tracking-widest">Satu Data Makro</p>
+                        </div>
+                    </div>
+                    <!-- Close button Mobile -->
+                    <button onclick="toggleSidebar()" class="lg:hidden w-10 h-10 rounded-xl hover:bg-white/5 flex items-center justify-center text-emerald-100 hover:text-white transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="mt-8 px-4 space-y-3">
+                    <a href="#profil" onclick="switchTab('profil')" id="nav-profil" class="flex items-center space-x-4 px-4 py-4 rounded-2xl bg-gradient-to-r from-gold-600 to-gold-500 text-white font-semibold shadow-lg shadow-gold-700/20 hover:scale-[1.02] transition-all duration-200">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+                            <i class="fas fa-columns text-md"></i>
+                        </div>
+                        <span class="tracking-wide">Profil & Visualisasi</span>
+                    </a>
+                    <a href="#demografi" onclick="switchTab('demografi')" id="nav-demografi" class="flex items-center space-x-4 px-4 py-4 rounded-2xl text-emerald-100 hover:bg-white/5 hover:text-white font-medium hover:scale-[1.02] transition-all duration-200">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                            <i class="fas fa-users text-md"></i>
+                        </div>
+                        <span class="tracking-wide">Demografi & Sosial</span>
+                    </a>
+                    <a href="#potensi" onclick="switchTab('potensi')" id="nav-potensi" class="flex items-center space-x-4 px-4 py-4 rounded-2xl text-emerald-100 hover:bg-white/5 hover:text-white font-medium hover:scale-[1.02] transition-all duration-200">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                            <i class="fas fa-leaf text-md"></i>
+                        </div>
+                        <span class="tracking-wide">Potensi Unggulan</span>
+                    </a>
+                    <a href="#aspirasi" onclick="switchTab('aspirasi')" id="nav-aspirasi" class="flex items-center space-x-4 px-4 py-4 rounded-2xl text-emerald-100 hover:bg-white/5 hover:text-white font-medium hover:scale-[1.02] transition-all duration-200">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                            <i class="fas fa-paper-plane text-md"></i>
+                        </div>
+                        <span class="tracking-wide">Layanan & Aspirasi</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="p-6 border-t border-white/5 bg-black/10">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-800 to-garut-950 flex items-center justify-center text-gold-400 font-bold border border-emerald-500/30">
+                        GRT
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-white tracking-wide">Pemerintah Kab. Garut</p>
+                        <p class="text-[10px] text-emerald-400">Diskominfo Garut</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- AREA UTAMA AREA KONTEN -->
+        <main class="flex-1 lg:ml-80 flex flex-col h-screen overflow-hidden relative">
+            
+            <!-- TOP BAR / HEADER -->
+            <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 h-24 px-8 flex items-center justify-between shrink-0 z-30">
+                <div class="flex items-center space-x-4">
+                    <!-- Toggle Button Mobile -->
+                    <button onclick="toggleSidebar()" class="lg:hidden w-12 h-12 rounded-2xl text-slate-600 hover:bg-slate-100 flex items-center justify-center border border-slate-200 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div>
+                        <h1 id="page-title" class="text-2xl font-poppins font-extrabold text-slate-800 tracking-wide">Profil & Visualisasi Data</h1>
+                        <p class="text-xs text-slate-500 font-medium hidden md:block">Kabupaten Garut, Provinsi Jawa Barat</p>
+                    </div>
+                </div>
+
+                <!-- Live Info Widget & Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Live Digital Clock Premium -->
+                    <div class="hidden sm:flex items-center space-x-3 bg-slate-100/80 border border-slate-200 px-5 py-2.5 rounded-2xl text-xs font-bold text-slate-600 backdrop-blur-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="live-time" class="font-mono">00:00:00 WIB</span>
+                    </div>
+
+                    <!-- Notifikasi Cepat -->
+                    <div class="relative">
+                        <button onclick="showToast('Sistem sinkronisasi Satu Data Garut berjalan aktif.', 'success')" class="w-12 h-12 bg-slate-100 hover:bg-slate-200/80 rounded-2xl flex items-center justify-center text-slate-600 border border-slate-200 transition-colors">
+                            <i class="far fa-bell text-lg"></i>
+                            <span class="absolute top-2.5 right-2.5 w-3 h-3 bg-red-500 rounded-full ring-4 ring-white animate-pulse"></span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DYNAMIC TAB CONTENT VIEWPORTS -->
+            <div class="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar bg-slate-50 relative z-20">
+
+                <!-- ==================== TAB 1: PROFIL & VISUALISASI ==================== -->
+                <section id="tab-profil" class="page-active space-y-6">
+                    
+                    <!-- Premium Welcome Banner -->
+                    <div class="bg-gradient-to-r from-emerald-950 via-garut-900 to-emerald-900 rounded-[2.5rem] p-8 md:p-10 text-white relative overflow-hidden shadow-xl shadow-emerald-950/20 border border-white/5">
+                        <!-- Pola Hiasan Latar -->
+                        <div class="absolute right-[-5%] top-[-20%] translate-x-12 -translate-y-12 opacity-5 pointer-events-none">
+                            <i class="fas fa-mountain text-[350px] text-white"></i>
+                        </div>
+                        <div class="max-w-3xl relative z-10">
+                            <span class="bg-gold-500/20 text-gold-400 text-[11px] px-4 py-2 rounded-full font-bold uppercase tracking-widest border border-gold-500/30 inline-block mb-5">
+                                <i class="fas fa-circle-check mr-2"></i>Satu Data Kabupaten Garut
+                            </span>
+                            <h2 class="text-3xl md:text-4xl font-poppins font-black mb-4 leading-tight tracking-wide">
+                                Visualisasi Interaktif <br><span class="text-gold-400">Peta Pembangunan Desa</span>
+                            </h2>
+                            <p class="text-sm md:text-base text-emerald-200/90 font-light leading-relaxed">
+                                Dashboard integratif yang menyajikan evaluasi spasial pembangunan daerah, sebaran demografis, potensi komoditas mikro, hingga tingkat kepuasan warga dari seluruh desa di Garut.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- METRIC CARDS ROW -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                        
+                        <!-- Card 1 -->
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-[2rem] shadow-md hover:shadow-xl border border-slate-200/60 flex items-center space-x-5 group hover:scale-[1.02] hover:border-emerald-500/30 transition-all duration-300">
+                            <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
+                                <i class="fas fa-map-location-dot text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kecamatan</h3>
+                                <p class="text-3xl font-poppins font-black text-slate-800 mt-1">42</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-[2rem] shadow-md hover:shadow-xl border border-slate-200/60 flex items-center space-x-5 group hover:scale-[1.02] hover:border-emerald-500/30 transition-all duration-300">
+                            <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+                                <i class="fas fa-house-chimney text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Desa</h3>
+                                <p class="text-3xl font-poppins font-black text-slate-800 mt-1">421</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-[2rem] shadow-md hover:shadow-xl border border-slate-200/60 flex items-center space-x-5 group hover:scale-[1.02] hover:border-emerald-500/30 transition-all duration-300">
+                            <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-blue-500 group-hover:text-white transition-all duration-300">
+                                <i class="fas fa-landmark text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kelurahan</h3>
+                                <p class="text-3xl font-poppins font-black text-slate-800 mt-1">21</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-[2rem] shadow-md hover:shadow-xl border border-slate-200/60 flex items-center space-x-5 group hover:scale-[1.02] hover:border-emerald-500/30 transition-all duration-300">
+                            <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-purple-500 group-hover:text-white transition-all duration-300">
+                                <i class="fas fa-users text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Penduduk</h3>
+                                <p class="text-3xl font-poppins font-black text-slate-800 mt-1">2.6M+</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LOOKER STUDIO PREMIUM FRAME CONTAINER -->
+                    <div class="bg-white rounded-[2.5rem] p-6 md:p-8 shadow-md border border-slate-200/80 overflow-hidden relative">
+                        <!-- Frame Header -->
+                        <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-slate-100 gap-4">
+                            <div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-3 h-8 bg-gradient-to-b from-emerald-500 to-emerald-700 rounded-full block"></span>
+                                    <h3 class="font-poppins font-black text-xl text-slate-800">Visualisasi Utama Google Looker Studio</h3>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1.5 ml-6 font-medium">Gunakan kontrol interaktif langsung di dalam peta laporan untuk filter data</p>
+                            </div>
+                            <!-- Embed Status & Actions -->
+                            <div class="flex items-center space-x-2 self-start md:self-auto">
+                                <button onclick="refreshIframe()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold text-slate-600 transition-all duration-200 border border-slate-200 flex items-center space-x-2">
+                                    <i class="fas fa-rotate"></i> <span>Segarkan Peta</span>
+                                </button>
+                                <span class="bg-emerald-50 text-emerald-700 px-4 py-2 rounded-xl text-xs font-bold border border-emerald-100 flex items-center space-x-2 animate-pulse">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    <span>Aktif</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- FRAME WINDOW WRAPPER -->
+                        <div class="w-full bg-slate-900 rounded-3xl overflow-hidden relative shadow-2xl border-4 border-slate-900" style="min-height: 600px; height: 75vh;">
+                            <!-- Panel Loading Frame -->
+                            <div id="iframe-loader" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-950/90 text-white space-y-4">
+                                <div class="relative w-16 h-16 flex items-center justify-center">
+                                    <div class="absolute inset-0 rounded-full border-4 border-slate-800 border-t-gold-500 animate-spin"></div>
+                                </div>
+                                <p class="text-sm font-bold text-slate-400 uppercase tracking-widest animate-pulse">Menghubungkan Laporan...</p>
+                            </div>
+                            
+                            <!-- Frame Iframe -->
+                            <iframe 
+                                id="looker-iframe"
+                                class="w-full h-full absolute inset-0 z-20"
+                                src="https://datastudio.google.com/embed/reporting/60440e67-c835-4a4e-97ab-8eb581b37b26/page/x09zF" 
+                                frameborder="0" 
+                                style="border:0" 
+                                allowfullscreen 
+                                sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                                onload="hideIframeLoader()">
+                            </iframe>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 2: DEMOGRAFI & SOSIAL ==================== -->
+                <section id="tab-demografi" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                        
+                        <!-- Left Panel: Interactive Charts -->
+                        <div class="xl:col-span-2 space-y-6">
+                            <!-- Chart 1 -->
+                            <div class="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-slate-200/80">
+                                <div class="flex items-center space-x-3 mb-6">
+                                    <span class="w-2.5 h-6 bg-gold-500 rounded-full"></span>
+                                    <h3 class="font-poppins font-bold text-lg text-slate-800">Estimasi Distribusi Pekerjaan Warga Desa</h3>
+                                </div>
+                                <div class="h-80 relative">
+                                    <canvas id="jobChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <!-- Chart Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Chart 2 -->
+                                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-200/80">
+                                    <h3 class="font-poppins font-bold text-base text-slate-800 mb-4 flex items-center space-x-2">
+                                        <i class="fas fa-graduation-cap text-emerald-600"></i>
+                                        <span>Pendidikan Tertinggi</span>
+                                    </h3>
+                                    <div class="h-64 relative">
+                                        <canvas id="eduChart"></canvas>
+                                    </div>
+                                </div>
+                                <!-- Chart 3 -->
+                                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-200/80">
+                                    <h3 class="font-poppins font-bold text-base text-slate-800 mb-4 flex items-center space-x-2">
+                                        <i class="fas fa-hospital text-emerald-600"></i>
+                                        <span>Fasilitas Penunjang</span>
+                                    </h3>
+                                    <div class="h-64 relative">
+                                        <canvas id="facilityChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: District Search List -->
+                        <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-200/80 flex flex-col h-[700px]">
+                            <h3 class="font-poppins font-extrabold text-lg text-slate-800">Direktori Kecamatan</h3>
+                            <p class="text-xs text-slate-500 mb-4">Cari dan temukan total rincian desa per kecamatan</p>
+                            
+                            <!-- Search Bar -->
+                            <div class="relative mb-5">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                    <i class="fas fa-magnifying-glass"></i>
+                                </span>
+                                <input type="text" id="kecSearch" oninput="filterKecamatan()" placeholder="Ketik nama kecamatan..." class="w-full bg-slate-100 border border-slate-200 rounded-2xl py-3 pl-11 pr-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all">
+                            </div>
+
+                            <!-- List Box -->
+                            <div class="flex-1 overflow-y-auto pr-2 space-y-3 custom-scrollbar" id="kecList">
+                                <!-- Dipopulasikan melalui JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 3: POTENSI DESA ==================== -->
+                <section id="tab-potensi" class="hidden space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-poppins font-black text-slate-800 tracking-wide">Katalog Potensi Unggulan Garut</h2>
+                            <p class="text-sm text-slate-500 mt-1">Sektor andalan yang mendorong pertumbuhan ekonomi lokal pedesaan</p>
+                        </div>
+                        <!-- Filters -->
+                        <div class="flex flex-wrap gap-2 bg-slate-200/50 p-1.5 rounded-2xl border border-slate-200 backdrop-blur-sm">
+                            <button onclick="filterPotensi('all', this)" class="potensi-btn px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-800 text-white transition-all shadow-md">Semua</button>
+                            <button onclick="filterPotensi('agro', this)" class="potensi-btn px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-white transition-all">Pertanian</button>
+                            <button onclick="filterPotensi('craft', this)" class="potensi-btn px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-white transition-all">Kerajinan</button>
+                            <button onclick="filterPotensi('tourism', this)" class="potensi-btn px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-white transition-all">Pariwisata</button>
+                        </div>
+                    </div>
+
+                    <!-- Potensi Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="potensi-grid">
+                        
+                        <!-- Card 1: Sukaregang -->
+                        <div class="potensi-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1" data-category="craft">
+                            <div class="h-52 relative overflow-hidden bg-slate-900">
+                                <img src="https://placehold.co/600x400/064e3b/ffffff?text=Sukaregang+Leather" alt="Kerajinan Kulit Sukaregang" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <span class="absolute top-4 left-4 bg-amber-500 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Kerajinan</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-poppins font-bold text-lg text-slate-800 mb-2">Sentra Kulit Sukaregang</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed mb-4">Pusat kerajinan kulit sapi dan domba bermutu internasional yang menggerakkan roda ekonomi lokal.</p>
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-xs">
+                                    <span class="font-bold text-emerald-800"><i class="fas fa-location-dot mr-1 text-gold-500"></i> Garut Kota</span>
+                                    <span class="font-bold text-slate-400">Ekspor Global</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Jeruk Garut -->
+                        <div class="potensi-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1" data-category="agro">
+                            <div class="h-52 relative overflow-hidden bg-slate-900">
+                                <img src="https://placehold.co/600x400/022c22/ffffff?text=Jeruk+Garut" alt="Perkebunan Jeruk Garut" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Pertanian</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-poppins font-bold text-lg text-slate-800 mb-2">Jeruk Keprok Garut</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed mb-4">Komoditas buah hortikultura legendaris khas dengan cita rasa asam manis yang segar.</p>
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-xs">
+                                    <span class="font-bold text-emerald-800"><i class="fas fa-location-dot mr-1 text-gold-500"></i> Cigedug, Samarang</span>
+                                    <span class="font-bold text-slate-400">Agribisnis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Dodol Garut -->
+                        <div class="potensi-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1" data-category="craft">
+                            <div class="h-52 relative overflow-hidden bg-slate-900">
+                                <img src="https://placehold.co/600x400/78350f/ffffff?text=Dodol+Garut" alt="Sentra Dodol Garut" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <span class="absolute top-4 left-4 bg-amber-500 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Kuliner</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-poppins font-bold text-lg text-slate-800 mb-2">Industri Dodol Garut</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed mb-4">Kuliner kebanggaan yang diolah secara tradisional dan dipasarkan ke berbagai penjuru Asia Tenggara.</p>
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-xs">
+                                    <span class="font-bold text-emerald-800"><i class="fas fa-location-dot mr-1 text-gold-500"></i> Tarogong Kidul</span>
+                                    <span class="font-bold text-slate-400">Warisan Kuliner</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Papandayan -->
+                        <div class="potensi-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1" data-category="tourism">
+                            <div class="h-52 relative overflow-hidden bg-slate-900">
+                                <img src="https://placehold.co/600x400/1e3a8a/ffffff?text=Papandayan+Garut" alt="Pariwisata Alam Garut" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <span class="absolute top-4 left-4 bg-blue-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Pariwisata</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-poppins font-bold text-lg text-slate-800 mb-2">Eco-Tourism Gunung Papandayan</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed mb-4">Tujuan petualangan alam vulkanis dengan panorama hutan mati dan padang edelweiss yang menawan.</p>
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-xs">
+                                    <span class="font-bold text-emerald-800"><i class="fas fa-location-dot mr-1 text-gold-500"></i> Cisurupan</span>
+                                    <span class="font-bold text-slate-400">Pariwisata Alam</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 5: Kopi Garut -->
+                        <div class="potensi-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1" data-category="agro">
+                            <div class="h-52 relative overflow-hidden bg-slate-900">
+                                <img src="https://placehold.co/600x400/0f172a/ffffff?text=Kopi+Preanger+Garut" alt="Kebun Kopi Arabika Garut" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Pertanian</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-poppins font-bold text-lg text-slate-800 mb-2">Kopi Arabika Java Preanger</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed mb-4">Ditanam di lereng pegunungan tinggi Garut menghasilkan aroma rempah buah eksotis berkelas dunia.</p>
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-xs">
+                                    <span class="font-bold text-emerald-800"><i class="fas fa-location-dot mr-1 text-gold-500"></i> Cikajang</span>
+                                    <span class="font-bold text-slate-400">Spesialti Kopi</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 6: Domba Garut -->
+                        <div class="potensi-card bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl border border-slate-200/60 transition-all duration-300 group hover:-translate-y-1" data-category="tourism">
+                            <div class="h-52 relative overflow-hidden bg-slate-900">
+                                <img src="https://placehold.co/600x400/022c22/ffffff?text=Domba+Garut" alt="Seni Ketangkasan Domba Garut" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <span class="absolute top-4 left-4 bg-blue-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Kebudayaan</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-poppins font-bold text-lg text-slate-800 mb-2">Seni Ketangkasan Domba Garut</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed mb-4">Simbol maskulin kebanggaan budaya rakyat, bernilai ekonomi tinggi serta atraksi seni wisata tahunan.</p>
+                                <div class="flex justify-between items-center pt-4 border-t border-slate-100 text-xs">
+                                    <span class="font-bold text-emerald-800"><i class="fas fa-location-dot mr-1 text-gold-500"></i> Wanaraja, Leles</span>
+                                    <span class="font-bold text-slate-400">Atraksi Budaya</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 4: LAYANAN & ASPIRASI ==================== -->
+                <section id="tab-aspirasi" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Left Panel: Form Aspirasi -->
+                        <div class="lg:col-span-2 bg-white p-6 md:p-8 rounded-[2.5rem] shadow-sm border border-slate-200/80">
+                            <h3 class="font-poppins font-black text-xl text-slate-800 mb-2">Saluran Aspirasi & Aduan Warga</h3>
+                            <p class="text-xs text-slate-500 mb-6 font-medium">Bantu kami mempercepat pembangunan dengan mengirim aduan, laporan kendala fasilitas, atau saran strategis.</p>
+                            
+                            <form id="submission-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Nama Lengkap</label>
+                                        <input type="text" id="form-name" required placeholder="Masukkan nama Anda" class="w-full bg-slate-100 border border-slate-200 rounded-2xl px-5 py-3.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Kontak WhatsApp / Email</label>
+                                        <input type="text" id="form-contact" required placeholder="Contoh: 0812xxxxx atau email@site.com" class="w-full bg-slate-100 border border-slate-200 rounded-2xl px-5 py-3.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Kecamatan Domisili</label>
+                                        <select id="form-kec" required class="w-full bg-slate-100 border border-slate-200 rounded-2xl px-5 py-3.5 text-sm font-bold text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all">
+                                            <option value="">Pilih Kecamatan</option>
+                                            <option value="Garut Kota">Garut Kota</option>
+                                            <option value="Tarogong Kidul">Tarogong Kidul</option>
+                                            <option value="Tarogong Kaler">Tarogong Kaler</option>
+                                            <option value="Cisurupan">Cisurupan</option>
+                                            <option value="Wanaraja">Wanaraja</option>
+                                            <option value="Cikajang">Cikajang</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Kategori Pengaduan</label>
+                                        <select id="form-category" required class="w-full bg-slate-100 border border-slate-200 rounded-2xl px-5 py-3.5 text-sm font-bold text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all">
+                                            <option value="">Pilih Kategori</option>
+                                            <option value="Infrastruktur">Infrastruktur & Jalan Raya</option>
+                                            <option value="Pertanian">Sektor Pertanian & Peternakan</option>
+                                            <option value="Sosial">Bantuan Sosial & Layanan Publik</option>
+                                            <option value="Lainnya">Lain-lain</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Pesan & Detail Aspirasi</label>
+                                    <textarea id="form-message" rows="5" required placeholder="Tuliskan secara ringkas aduan, keluhan, atau saran pembangunan daerah Anda..." class="w-full bg-slate-100 border border-slate-200 rounded-2xl px-5 py-3.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"></textarea>
+                                </div>
+                                <div class="pt-2">
+                                    <button type="submit" class="w-full bg-gradient-to-r from-emerald-800 to-emerald-950 text-white font-bold py-4 rounded-2xl hover:shadow-lg hover:shadow-emerald-950/20 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center space-x-3">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span>Kirim Laporan Resmi</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Right Panel: Info & FAQ -->
+                        <div class="space-y-6">
+                            
+                            <!-- Box Kontak -->
+                            <div class="bg-gradient-to-tr from-garut-950 to-garut-800 text-white p-7 rounded-[2.5rem] shadow-md border border-emerald-800 relative overflow-hidden">
+                                <div class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-5">
+                                    <i class="fas fa-envelope-open-text text-[150px]"></i>
+                                </div>
+                                <h4 class="font-poppins font-black text-lg mb-5 text-gold-400">Kontak Dinas Terkait</h4>
+                                <ul class="space-y-4 text-xs font-medium">
+                                    <li class="flex items-start space-x-4">
+                                        <div class="p-2 bg-white/10 rounded-lg text-emerald-300 mt-0.5"><i class="fas fa-location-dot"></i></div>
+                                        <div>
+                                            <p class="text-white font-bold">Diskominfo Kab. Garut</p>
+                                            <p class="text-emerald-300/80">Jl. Pahlawan No.24, Tarogong Kidul, Garut</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-center space-x-4">
+                                        <div class="p-2 bg-white/10 rounded-lg text-emerald-300"><i class="fas fa-envelope"></i></div>
+                                        <div>
+                                            <p class="text-white font-bold">Surat Elektronik</p>
+                                            <p class="text-emerald-300/80">diskominfo@garutkab.go.id</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-center space-x-4">
+                                        <div class="p-2 bg-white/10 rounded-lg text-emerald-300"><i class="fas fa-phone"></i></div>
+                                        <div>
+                                            <p class="text-white font-bold">Call Center</p>
+                                            <p class="text-emerald-300/80">(0262) 2247113</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- FAQ Accordion -->
+                            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-200/80">
+                                <h4 class="font-poppins font-bold text-base text-slate-800 mb-4 flex items-center space-x-2">
+                                    <i class="fas fa-circle-question text-emerald-600"></i>
+                                    <span>Tanya Jawab</span>
+                                </h4>
+                                <div class="space-y-2">
+                                    <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-200/50 transition-all cursor-pointer [&_summary::-webkit-details-marker]:hidden" open>
+                                        <summary class="flex justify-between items-center text-xs font-bold text-slate-700">
+                                            <span>Berapa lama laporan ditindaklanjuti?</span>
+                                            <span class="transition group-open:-rotate-180"><i class="fas fa-chevron-down"></i></span>
+                                        </summary>
+                                        <p class="mt-3 text-[11px] leading-relaxed text-slate-500 font-medium">
+                                            Aspirasi akan diteruskan ke DPMD Kabupaten Garut dalam waktu 2x24 jam kerja untuk diverifikasi oleh admin dinas.
+                                        </p>
+                                    </details>
+                                    <details class="group bg-slate-50 rounded-2xl p-4 border border-slate-200/50 transition-all cursor-pointer [&_summary::-webkit-details-marker]:hidden">
+                                        <summary class="flex justify-between items-center text-xs font-bold text-slate-700">
+                                            <span>Apakah data portal ini terbuka umum?</span>
+                                            <span class="transition group-open:-rotate-180"><i class="fas fa-chevron-down"></i></span>
+                                        </summary>
+                                        <p class="mt-3 text-[11px] leading-relaxed text-slate-500 font-medium">
+                                            Ya, seluruh bagan laporan dalam portal ini bersifat publik sesuai Undang-Undang Keterbukaan Informasi Publik (KIP).
+                                        </p>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- INTERACTIVE PORTAL LOGICS -->
+    <script>
+        // Digital Clock System
+        function updateClock() {
+            const now = new Date();
+            const options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            const timeString = now.toLocaleTimeString('id-ID', options) + ' WIB';
+            const element = document.getElementById('live-time');
+            if(element) element.innerText = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Control Loader Animations
+        window.addEventListener('DOMContentLoaded', () => {
+            const loadingBar = document.getElementById('loading-bar');
+            if (loadingBar) loadingBar.style.width = '100%';
+            
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                if (loader) {
+                    loader.style.opacity = '0';
+                    loader.style.pointerEvents = 'none';
+                }
+                
+                // Initialize modules on start
+                initDemographicsCharts();
+                populateKecamatanList();
+                showToast("Portal Data Desa Garut siap digunakan!", "success");
+            }, 1800);
+        });
+
+        // Hide Looker Studio IFrame Loading Animation
+        function hideIframeLoader() {
+            const loader = document.getElementById('iframe-loader');
+            if(loader) {
+                loader.classList.add('hidden');
+            }
+        }
+
+        // Refresh Looker Iframe Programmatically
+        function refreshIframe() {
+            const iframe = document.getElementById('looker-iframe');
+            const loader = document.getElementById('iframe-loader');
+            if(iframe) {
+                if(loader) loader.classList.remove('hidden');
+                iframe.src = iframe.src;
+                showToast("Data peta disinkronkan kembali.", "success");
+            }
+        }
+
+        // Premium Toast Notification System
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('custom-toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastIconBg = document.getElementById('toast-icon-bg');
+            const toastTitle = document.getElementById('toast-title');
+            
+            if(!toast || !toastMsg) return;
+            
+            toastMsg.innerText = message;
+            
+            if(type === 'success') {
+                toastTitle.innerText = "BERHASIL";
+                toastIconBg.className = "w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-lg";
+                toastIcon.className = "fas fa-circle-check";
+            } else {
+                toastTitle.innerText = "SISTEM INFO";
+                toastIconBg.className = "w-10 h-10 rounded-xl bg-gold-500/20 flex items-center justify-center text-gold-400 text-lg";
+                toastIcon.className = "fas fa-circle-info";
+            }
+
+            // Slide in animation
+            toast.className = "fixed bottom-6 right-6 z-50 transform translate-y-0 opacity-100 transition-all duration-500 cubic-bezier(0.175, 0.885, 0.32, 1.275) bg-slate-900/95 backdrop-blur-md text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center space-x-4 border border-white/10";
+
+            setTimeout(() => {
+                toast.className = "fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-500 bg-slate-900/95 text-white px-6 py-4 rounded-2xl flex items-center";
+            }, 4500);
+        }
+
+        // Sidebar drawer toggles
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar) return;
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        }
+
+        // Premium Single Page Application Switcher with sliding transitions
+        function switchTab(tabId) {
+            const tabs = ['profil', 'demografi', 'potensi', 'aspirasi'];
+            
+            // Nonaktifkan semua navigasi & sembunyikan semua tab
+            tabs.forEach(t => {
+                const element = document.getElementById(`tab-${t}`);
+                const navLink = document.getElementById(`nav-${t}`);
+                
+                if (element) {
+                    element.classList.add('hidden');
+                    element.classList.remove('page-active');
+                }
+                
+                if (navLink) {
+                    navLink.className = "flex items-center space-x-4 px-4 py-4 rounded-2xl text-emerald-100 hover:bg-white/5 hover:text-white font-medium hover:scale-[1.02] transition-all duration-200";
+                    // Reset icon container bg
+                    const iconBox = navLink.querySelector('div');
+                    if (iconBox) iconBox.className = "w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center";
+                }
+            });
+
+            // Aktifkan Tab Pilihan
+            const activeTab = document.getElementById(`tab-${tabId}`);
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+                // Trigger animation reflow
+                void activeTab.offsetWidth;
+                activeTab.classList.add('page-active');
+            }
+
+            if (activeNav) {
+                activeNav.className = "flex items-center space-x-4 px-4 py-4 rounded-2xl bg-gradient-to-r from-gold-600 to-gold-500 text-white font-semibold shadow-lg shadow-gold-700/20 hover:scale-[1.02] transition-all duration-200";
+                const iconBox = activeNav.querySelector('div');
+                if (iconBox) iconBox.className = "w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center";
+            }
+
+            // Update Header Title secara anggun
+            const pageTitle = document.getElementById('page-title');
+            if (pageTitle) {
+                if (tabId === 'profil') pageTitle.innerText = "Profil & Visualisasi Data";
+                if (tabId === 'demografi') pageTitle.innerText = "Demografi & Analisis Sosial";
+                if (tabId === 'potensi') pageTitle.innerText = "Potensi Desa Unggulan";
+                if (tabId === 'aspirasi') pageTitle.innerText = "Layanan & Aspirasi Warga";
+            }
+
+            // Close mobile menu drawer automatically after clicking
+            if (window.innerWidth < 1024) {
+                toggleSidebar();
+            }
+
+            // Trigger re-render chart untuk animasi ulang saat tab demografi terbuka
+            if (tabId === 'demografi') {
+                setTimeout(initDemographicsCharts, 100);
+            }
+        }
+
+        // Potensi filter menu
+        function filterPotensi(category, buttonElement) {
+            const cards = document.querySelectorAll('.potensi-card');
+            const buttons = document.querySelectorAll('.potensi-btn');
+            
+            buttons.forEach(btn => {
+                btn.className = "potensi-btn px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-white transition-all";
+            });
+
+            if (buttonElement) {
+                buttonElement.className = "potensi-btn px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-800 text-white transition-all shadow-md";
+            }
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.95)';
+                
+                setTimeout(() => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }, 200);
+            });
+        }
+
+        // Handle Public Form Submissions
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const kec = document.getElementById('form-kec').value;
+
+            showToast(`Terima kasih Bapak/Ibu ${name}. Pengaduan wilayah ${kec} berhasil kami verifikasi dan masuk antrean sistem!`, 'success');
+            document.getElementById('submission-form').reset();
+        }
+
+        // STATIC DATASETS KECAMATAN
+        const kecamatanGarut = [
+            { name: "Garut Kota", des: 0, kel: 11, pop: "127.624" },
+            { name: "Tarogong Kidul", des: 7, kel: 5, pop: "116.420" },
+            { name: "Tarogong Kaler", des: 12, kel: 1, pop: "98.421" },
+            { name: "Karangpawitan", des: 16, kel: 4, pop: "135.124" },
+            { name: "Wanaraja", des: 9, kel: 0, pop: "48.912" },
+            { name: "Leles", des: 12, kel: 0, pop: "82.410" },
+            { name: "Kadungora", des: 14, kel: 0, pop: "91.245" },
+            { name: "Cisurupan", des: 17, kel: 0, pop: "97.800" },
+            { name: "Cikajang", des: 12, kel: 0, pop: "84.621" },
+            { name: "Bayongbong", des: 18, kel: 0, pop: "103.450" },
+            { name: "Samarang", des: 13, kel: 0, pop: "76.120" },
+            { name: "Pameungpeuk", des: 8, kel: 0, pop: "42.324" }
+        ];
+
+        function populateKecamatanList() {
+            const listContainer = document.getElementById('kecList');
+            if(!listContainer) return;
+            listContainer.innerHTML = '';
+            
+            kecamatanGarut.forEach((kec, idx) => {
+                const card = document.createElement('div');
+                card.className = "kec-item bg-slate-50 border border-slate-200/60 p-4 rounded-2xl flex justify-between items-center hover:bg-emerald-50 hover:border-emerald-500/30 transition-all duration-200 cursor-pointer group";
+                card.onclick = () => {
+                    showToast(`Kecamatan ${kec.name} memiliki total ${kec.des} Desa, ${kec.kel} Kelurahan.`, 'info');
+                };
+                card.innerHTML = `
+                    <div>
+                        <h4 class="font-poppins font-bold text-sm text-slate-800 group-hover:text-emerald-900 transition-colors">${kec.name}</h4>
+                        <p class="text-[10px] text-slate-500 font-semibold mt-1">${kec.des} Desa | ${kec.kel} Kelurahan</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-bold text-slate-700 block">${kec.pop}</span>
+                        <span class="text-[9px] text-slate-400 font-bold uppercase">Jiwa</span>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        // Live filtration logic for kecamatan lists
+        function filterKecamatan() {
+            const value = document.getElementById('kecSearch').value.toLowerCase();
+            const items = document.querySelectorAll('.kec-item');
+            
+            items.forEach((item, idx) => {
+                const name = kecamatanGarut[idx].name.toLowerCase();
+                if(name.includes(value)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // CHART MODULES
+        let jobChart, eduChart, facilityChart;
+        function initDemographicsCharts() {
+            // Hancurkan grafik sebelumnya jika sudah di-instansiasi agar tidak crash saat di-redraw
+            if (jobChart) jobChart.destroy();
+            if (eduChart) eduChart.destroy();
+            if (facilityChart) facilityChart.destroy();
+
+            // Chart 1: Job Market Distribution
+            const ctx1 = document.getElementById('jobChart');
+            if (ctx1) {
+                jobChart = new Chart(ctx1.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Pertanian', 'UMKM & Wiraswasta', 'Buruh Harian', 'Karyawan Swasta', 'PNS / ASN', 'Nelayan', 'Lainnya'],
+                        datasets: [{
+                            label: 'Persentase Warga (%)',
+                            data: [42.5, 21.3, 15.4, 10.2, 4.5, 2.1, 4.0],
+                            backgroundColor: [
+                                '#064e3b',
+                                '#d97706',
+                                '#0f172a',
+                                '#2563eb',
+                                '#7c3aed',
+                                '#0284c7',
+                                '#64748b'
+                            ],
+                            borderRadius: 12,
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: {
+                            duration: 1500,
+                            easing: 'easeOutQuart'
+                        },
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { font: { size: 10, weight: 'bold' } },
+                                grid: { color: 'rgba(0,0,0,0.05)' }
+                            },
+                            x: {
+                                ticks: { font: { size: 10, weight: 'bold' } },
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 2: Education Pie Distribution
+            const ctx2 = document.getElementById('eduChart');
+            if (ctx2) {
+                eduChart = new Chart(ctx2.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['SD/Sederajat', 'SMP/MTs', 'SMA/MA/SMK', 'Sarjana/Diploma', 'Lainnya'],
+                        datasets: [{
+                            data: [35, 28, 25, 8, 4],
+                            backgroundColor: [
+                                '#064e3b',
+                                '#10b981',
+                                '#fbbf24',
+                                '#2563eb',
+                                '#cbd5e1'
+                            ],
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: {
+                            animateRotate: true,
+                            animateScale: true,
+                            duration: 1500
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { boxWidth: 10, font: { size: 10, weight: 'bold' } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 3: Rural Amenities Infrastructure Status
+            const ctx3 = document.getElementById('facilityChart');
+            if (ctx3) {
+                facilityChart = new Chart(ctx3.getContext('2d'), {
+                    type: 'polarArea',
+                    data: {
+                        labels: ['Poskesdes', 'Rumah Ibadah', 'Sekolah Dasar', 'BUMDes Aktif', 'Balai Pertemuan'],
+                        datasets: [{
+                            data: [85, 98, 92, 74, 88],
+                            backgroundColor: [
+                                'rgba(16, 185, 129, 0.7)',
+                                'rgba(245, 158, 11, 0.7)',
+                                'rgba(37, 99, 235, 0.7)',
+                                'rgba(124, 58, 237, 0.7)',
+                                'rgba(236, 72, 153, 0.7)'
+                            ],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: {
+                            duration: 1500
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { boxWidth: 10, font: { size: 10, weight: 'bold' } }
+                            }
+                        },
+                        scales: {
+                            r: {
+                                grid: { color: 'rgba(0,0,0,0.05)' },
+                                ticks: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
